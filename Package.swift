@@ -30,6 +30,13 @@ if ProcessInfo.processInfo.environment["SPI_BUILDER"] == "1" {
     dependencies.append(.package(url: "https://github.com/apple/swift-docc-plugin", from: "1.0.0"))
 }
 
+// SQLCipher support: add SQLCipher.swift dependency and define SQLITE_HAS_CODEC
+dependencies.append(.package(url: "https://github.com/sqlcipher/SQLCipher.swift.git", from: "4.11.0"))
+swiftSettings.append(.define("SQLITE_HAS_CODEC"))
+swiftSettings.append(.define("SQLCipher"))
+cSettings.append(.define("SQLITE_HAS_CODEC"))
+cSettings.append(.define("SQLCipher"))
+
 let package = Package(
     name: "GRDB",
     defaultLocalization: "en", // for tests
@@ -43,6 +50,7 @@ let package = Package(
         .library(name: "CSQLite", targets: ["CSQLite"]),
         .library(name: "GRDB", targets: ["GRDB"]),
         .library(name: "GRDB-dynamic", type: .dynamic, targets: ["GRDB"]),
+        .library(name: "GRDBSQLCipher", targets: ["GRDBSQLCipher"]),
     ],
     dependencies: dependencies,
     targets: [
@@ -52,6 +60,15 @@ let package = Package(
         .target(
             name: "GRDB",
             dependencies: ["CSQLite"],
+            path: "GRDB",
+            resources: [.copy("PrivacyInfo.xcprivacy")],
+            cSettings: cSettings,
+            swiftSettings: swiftSettings),
+        .target(
+            name: "GRDBSQLCipher",
+            dependencies: [
+                .product(name: "SQLCipher", package: "SQLCipher.swift"),
+            ],
             path: "GRDB",
             resources: [.copy("PrivacyInfo.xcprivacy")],
             cSettings: cSettings,
