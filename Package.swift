@@ -49,8 +49,6 @@ let package = Package(
     products: [
         .library(name: "CSQLite", targets: ["CSQLite"]),
         .library(name: "GRDB", targets: ["GRDB"]),
-        .library(name: "GRDB-dynamic", type: .dynamic, targets: ["GRDB"]),
-        .library(name: "GRDBSQLCipher", targets: ["GRDBSQLCipher"]),
     ],
     dependencies: dependencies,
     targets: [
@@ -60,15 +58,6 @@ let package = Package(
         .target(
             name: "GRDB",
             dependencies: ["CSQLite"],
-            path: "GRDB",
-            resources: [.copy("PrivacyInfo.xcprivacy")],
-            cSettings: cSettings,
-            swiftSettings: swiftSettings),
-        .target(
-            name: "GRDBSQLCipher",
-            dependencies: [
-                .product(name: "SQLCipher", package: "SQLCipher.swift"),
-            ],
             path: "GRDB",
             resources: [.copy("PrivacyInfo.xcprivacy")],
             cSettings: cSettings,
